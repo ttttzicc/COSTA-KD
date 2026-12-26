@@ -1,0 +1,86 @@
+dataloader:
+  batch_size: 2
+  num_workers: 2
+  pin_memory: true
+  shuffle_train: true
+  shuffle_val: false
+transform:
+  resize:
+  - 1024
+  - 1024
+  normalize_mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  normalize_std:
+  - 0.229
+  - 0.224
+  - 0.225
+augmentation:
+  policy: basic
+  strong_aug: false
+model:
+  name: deeplabv3plus
+  backbone_name: resnet50
+  pretrained_backbone: true
+  replace_bn_for_bs1: true
+  gn_groups: 32
+  pretrained_checkpoint: ''
+costa:
+  stage: B
+  encoder_lr_multiplier: 1.0
+  projection_lr_multiplier: 1.0
+  stage_a_checkpoint: ''
+loss:
+  name: sckd_strict
+  lambda_ce: 1.0
+  lambda_dice: 1.0
+  lambda_kd: 0.5
+  temperature: 1.0
+  cosine_threshold: 0.0
+  normalize_active_gates: false
+  use_all_parameters: true
+  proxy_parameter_selector: classifier,segmentation_head,head
+  max_proxy_tensors: 8
+optimizer:
+  name: adamw
+  lr: 6.0e-05
+  weight_decay: 0.01
+scheduler:
+  name: cosine
+  warmup_epochs: 5
+  warmup_start_factor: 0.1
+  min_lr_ratio: 0.001
+train:
+  epochs: 80
+  log_interval: 20
+  amp: true
+  accumulation_steps: 4
+experiment:
+  name: SCKD_sel
+  seed: 42
+  device: cuda:0
+dataset:
+  train_split: manifests/train.txt
+  val_split: manifests/development.txt
+  label_mapping_config: configs/labels.yaml
+checkpoint:
+  dir: weights
+  fail_if_exists: true
+logging:
+  dir: logs/SCKD_sel
+teacher:
+  enabled: true
+  type: costa_kd
+  use_calibration: true
+  online_teacher_forward: true
+  cache_resolution:
+  - 256
+  - 256
+  validate_cache: true
+  cache_strict_checkpoint: true
+  local_config: configs/local.yaml
+  global_config: configs/global_teacher.yaml
+  local_ckpt: weights/screen/local/best_miou.pth
+  global_ckpt: weights/screen/global_teacher/best_miou.pth
+  temperature_path: weights/screen/temperatures.json

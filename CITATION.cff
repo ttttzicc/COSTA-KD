@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: This record describes the MIT software. See DATA_TERMS.md for CC BY 4.0 data attribution.
+  Please cite the accompanying manuscript when using COSTA-KD. Zichan Tan and Yin
+  Tan contributed equally and share first authorship. Peijing Lin is the corresponding author.
+title: COSTA-KD numerical verification and training code
+type: software
+authors:
+- family-names: Tan
+  given-names: Zichan
+- family-names: Tan
+  given-names: Yin
+- family-names: Lin
+  given-names: Peijing
+- family-names: Song
+  given-names: Qinqin
+contact:
+- family-names: Lin
+  given-names: Peijing
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: Cross-site coastal land-cover mapping from high-resolution UAV RGB imagery using
+    appearance-stable multi-teacher knowledge distillation
+  authors:
+  - family-names: Tan
+    given-names: Zichan
+  - family-names: Tan
+    given-names: Yin
+  - family-names: Lin
+    given-names: Peijing
+  - family-names: Song
+    given-names: Qinqin

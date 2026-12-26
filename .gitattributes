@@ -1,0 +1,3 @@
+* text eol=lf
+/samples/images/*.png binary
+/samples/masks/*.png binary

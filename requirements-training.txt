@@ -1,0 +1,12 @@
+# Direct dependencies for the synthetic CPU checks with Python 3.9.
+-r requirements.txt
+torch==2.5.1
+torchvision==0.20.1
+segmentation-models-pytorch==0.5.0
+transformers==4.57.6
+timm==1.0.30
+albumentations==1.4.24
+opencv-python-headless==4.11.0.86
+Pillow==11.3.0
+PyYAML==6.0.3
+tqdm==4.70.1

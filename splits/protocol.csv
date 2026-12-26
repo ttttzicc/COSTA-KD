@@ -1,0 +1,8 @@
+protocol,split,train,development,scored
+fixed,held_out,927,240,80
+loveda,official_validation,2018,504,1669
+rotation,F1,130,190,927
+rotation,F2,1007,50,190
+rotation,F3,1157,40,50
+rotation,F4,1167,40,40
+rotation,F5,280,927,40

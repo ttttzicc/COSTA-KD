@@ -1,0 +1,46 @@
+model:
+  name: deeplabv3plus
+  backbone_name: resnet50
+  pretrained_backbone: true
+  replace_bn_for_bs1: true
+  gn_groups: 32
+  pretrained_checkpoint: ''
+loss:
+  name: joint
+  ce_weight: 1.0
+  dice_weight: 0.5
+optimizer:
+  name: adamw
+  lr: 0.0001
+  weight_decay: 0.0001
+scheduler:
+  name: cosine
+  warmup_epochs: 3
+  warmup_start_factor: 0.1
+  min_lr_ratio: 0.001
+train:
+  epochs: 40
+  log_interval: 50
+  amp: true
+  accumulation_steps: 4
+augmentation:
+  policy: basic
+  strong_aug: false
+transform:
+  resize:
+  - 1024
+  - 1024
+  normalize_mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  normalize_std:
+  - 0.229
+  - 0.224
+  - 0.225
+dataloader:
+  batch_size: 2
+  num_workers: 2
+  pin_memory: true
+  shuffle_train: true
+  shuffle_val: false
